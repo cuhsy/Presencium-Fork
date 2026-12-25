@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Presencium-Fork",
+    "min_format": 80,
+    "max_format": 999
+  }
+}

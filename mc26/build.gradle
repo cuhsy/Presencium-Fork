@@ -1,0 +1,68 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${mod_version}+mc26"
+base { archivesName = 'presencium-fork' }
+
+// The code and translations live in "shared", so the 1.21 jar can use them too
+sourceSets.main {
+    java.srcDir '../shared/src/main/java'
+    resources.srcDir '../shared/src/main/resources'
+}
+
+repositories {
+    maven {
+        url = 'https://maven.terraformersmc.com/'
+        content { includeGroup 'com.terraformersmc' }
+    }
+    maven {
+        url = 'https://maven.neoforged.net/releases/'
+        metadataSources { artifact() }
+        content { includeGroupByRegex 'net\\.neoforged.*' }
+    }
+    maven {
+        url = 'https://maven.minecraftforge.net/'
+        metadataSources { artifact() }
+        content { includeGroup 'net.minecraftforge' }
+    }
+}
+
+dependencies {
+    // Compile against the OLDEST version we support
+    minecraft 'com.mojang:minecraft:26.1'
+
+    // Fabric
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation('com.terraformersmc:modmenu:18.0.2') { transitive = false }
+
+    // NeoForge: only needed to compile NeoForgeEntry
+    compileOnly 'net.neoforged:neoforge:26.1.2.130:universal'
+    compileOnly 'net.neoforged.fancymodloader:loader:11.0.15'
+    compileOnly 'net.neoforged:mergetool:2.0.0:api'
+
+    // Forge: only needed to compile ForgeEntry
+    compileOnly 'net.minecraftforge:forge:26.1-62.0.9:universal'
+    compileOnly 'net.minecraftforge:fmlcore:26.1-62.0.9'
+    compileOnly 'net.minecraftforge:javafmllanguage:26.1-62.0.9'
+}
+
+processResources {
+    def values = [version: project.version]
+    inputs.properties values
+    filesMatching(['fabric.mod.json', 'META-INF/*.toml']) { expand values }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    from rootProject.file('LICENSE')
+}

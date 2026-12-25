@@ -1,0 +1,19 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "CC0-1.0"
+
+[[mods]]
+modId = "presencium_fork"
+version = "${version}"
+displayName = "Presencium-Fork"
+authors = "cuhsy"
+credits = "splittque (original author)"
+iconFile = "icon.png"
+description = "Shows your Minecraft status in Discord. Fork of Presencium by splittque."
+
+[[dependencies.presencium_fork]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1,)"
+ordering = "NONE"
+side = "CLIENT"

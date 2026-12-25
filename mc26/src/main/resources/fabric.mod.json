@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "presencium_fork",
+  "version": "${version}",
+  "name": "Presencium-Fork",
+  "description": "Shows your Minecraft status in Discord. Fork of Presencium by splittque.",
+  "authors": ["cuhsy"],
+  "contributors": ["splittque (original author)"],
+  "contact": { "sources": "https://github.com/cuhsy/Presencium-Fork" },
+  "license": "CC0-1.0",
+  "icon": "icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["presenciumfork.loader.FabricEntry"],
+    "modmenu": ["presenciumfork.loader.ModMenuEntry"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1",
+    "java": ">=25"
+  },
+  "suggests": { "modmenu": "*" }
+}

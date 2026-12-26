@@ -1,12 +1,24 @@
+# Presencium-Fork
+
 > [!NOTE]
 > Fork of [Presencium by splittque](https://github.com/splittque/Presencium) with additional version support
 
 **Presencium-Fork** is a minimalistic mod that displays your current activity on your Discord status, via Discord Rich Presence.
 
-| Status, in singleplayer | Status, in multiplayer |
-|:---:|:---:|
-|![Status, in singleplayer](https://cdn.modrinth.com/data/cached_images/c317f4cfec75ba4c97a413b4490030445e101626_0.webp)|![Status, in multiplayer](https://cdn.modrinth.com/data/cached_images/e864798f7e7acbf15413b5860912c5259b45273f_0.webp)|
-|                                                                    | <sub><font color="gray">The server's IP is hidden by default, and can be enabled either from the mod's settings in Mod Menu, or inside `config/presencium-fork.properties` inside your game directory|
+<table>
+<tr>
+<th width="50%">Status in singleplayer</th>
+<th width="50%">Status in multiplayer</th>
+</tr>
+<tr>
+<td align="center"><img src="https://cdn.modrinth.com/data/cached_images/c317f4cfec75ba4c97a413b4490030445e101626_0.webp" alt="Status in singleplayer" width="350"></td>
+<td align="center"><img src="https://cdn.modrinth.com/data/cached_images/e864798f7e7acbf15413b5860912c5259b45273f_0.webp" alt="Status in multiplayer" width="350"></td>
+</tr>
+<tr>
+<td></td>
+<td align="center"><sub><font color="gray">The server's IP is hidden by default, and can be enabled either from the mod's settings in Mod Menu, or inside <code>config/presencium-fork.properties</code> inside your game directory</font></sub></td>
+</tr>
+</table>
 
 ## How to Use
 
